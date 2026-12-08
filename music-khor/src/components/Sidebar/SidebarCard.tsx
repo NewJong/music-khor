@@ -2,7 +2,7 @@ import CardPlayButton from "@/components/Buttons/CardPlayButton";
 import { usePlayerStore } from "@/store/playerStore";
 import { truncate } from "@/lib/utils";
 
-export default function SidebarCard({ playlist }) {
+export default function SidebarCard({ playlist, isActive = false, onSelect = () => {} }) {
   const { id, cover, title, artists } = playlist;
   const currentPlaylistId = usePlayerStore(
     (state) => state.currentMusic.playlistId
@@ -11,8 +11,11 @@ export default function SidebarCard({ playlist }) {
   return (
     <a
       href={`/playlist/${id}`}
-      className="group playlist-item flex relative p-2 items-center gap-3 lg:gap-4 rounded-md 
-      hover:bg-zinc-800 transition-all duration-300 ease-in-out lg:hover:translate-x-2"
+      onClick={onSelect}
+      aria-current={isActive ? "page" : undefined}
+      className={`group playlist-item flex relative p-2 items-center gap-3 lg:gap-4 rounded-md
+      transition-[background-color,transform] duration-300 ease-in-out
+      ${isActive ? "bg-zinc-800 lg:translate-x-2" : "hover:bg-zinc-800/70 lg:hover:translate-x-2"}`}
     >
       <picture className="h-12 w-12 flex-none ml-1">
         <img

@@ -34,7 +34,8 @@ INSERT INTO playlist_songs (playlist_id, song_id) VALUES
     (8, 1),
     (1, 2),
     (8, 2),
-    (9, 3);
+    (9, 3),
+    (10, 4);
 
 ALTER TABLE users ENABLE TRIGGER trg_after_user_insert;
 

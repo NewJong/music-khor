@@ -4,6 +4,9 @@ const { Pool } = require('pg');
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
     ssl: { rejectUnauthorized: false },
+    idleTimeoutMillis: 0,
+    keepAlive: true,
+    max: 10,
 });
 
 pool.on('error', (err) => {
@@ -20,5 +23,9 @@ pool.on('error', (err) => {
         console.error('PostgreSQL connection error:', err.message);
     }
 })();
+
+setInterval(() => {
+    pool.query('SELECT 1').catch(() => {});
+}, 4 * 60 * 1000).unref();
 
 module.exports = pool;

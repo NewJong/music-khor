@@ -5,6 +5,7 @@ import vercel from "@astrojs/vercel/serverless";
 
 export default defineConfig({
   integrations: [tailwind(), react()],
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   output: 'server',
   adapter: vercel()
 });

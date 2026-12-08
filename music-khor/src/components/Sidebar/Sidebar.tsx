@@ -7,6 +7,19 @@ import { AnimatePresence, motion } from "framer-motion";
 export default function Sidebar() {
   const [playlists, setPlaylists] = useState<any[]>([]);
   const [email, setEmail] = useState<string | null>(null);
+  const [activePath, setActivePath] = useState<string>(
+    typeof window !== "undefined" ? window.location.pathname : ""
+  );
+
+  useEffect(() => {
+    const sync = () => setActivePath(window.location.pathname);
+    document.addEventListener("astro:after-swap", sync);
+    document.addEventListener("astro:page-load", sync);
+    return () => {
+      document.removeEventListener("astro:after-swap", sync);
+      document.removeEventListener("astro:page-load", sync);
+    };
+  }, []);
 
   const loadPlaylists = async (userEmail: string) => {
     const data = await fetchData(
@@ -72,10 +85,10 @@ export default function Sidebar() {
     <div className="flex flex-col flex-1 gap-2">
       <div className="bg-zinc-900 rounded-lg px-4">
         <ul>
-          <SidebarItem href="/" iconName="HomeIcon">
+          <SidebarItem href="/" iconName="HomeIcon" active={activePath === "/"}>
             <span>Home</span>
           </SidebarItem>
-          <SidebarItem href="/navigator" iconName="MagnifyingGlassIcon">
+          <SidebarItem href="/navigator" iconName="MagnifyingGlassIcon" active={activePath === "/navigator"}>
             <span>Navigator</span>
           </SidebarItem>
         </ul>
@@ -84,7 +97,7 @@ export default function Sidebar() {
       <div className="bg-zinc-900 rounded-lg flex-1 overflow-x-hidden">
         <ul>
           <div className="flex justify-between w-full px-4">
-            <SidebarItem href="/library" iconName="ArchiveIcon">
+            <SidebarItem href="/library" iconName="ArchiveIcon" active={activePath === "/library"}>
               <span>Library</span>
             </SidebarItem>
             <CreatePlaylistButton />
@@ -102,7 +115,11 @@ export default function Sidebar() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
               >
-                <SidebarCard playlist={playlist} />
+                <SidebarCard
+                  playlist={playlist}
+                  isActive={activePath === `/playlist/${playlist.id}`}
+                  onSelect={() => setActivePath(`/playlist/${playlist.id}`)}
+                />
               </motion.li>
             ))}
           </AnimatePresence>
