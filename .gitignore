@@ -45,3 +45,4 @@ $RECYCLE.BIN/
 # Audio files (copyrighted, kept locally only)
 music-khor/public/songs/
 
+*.bat
